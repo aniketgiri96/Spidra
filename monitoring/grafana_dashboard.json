@@ -1,0 +1,56 @@
+{
+  "dashboard": {
+    "title": "Spidra Dashboard",
+    "uid": "spidra-main",
+    "panels": [
+      {
+        "title": "Scrape Requests / min",
+        "type": "graph",
+        "targets": [{"expr": "rate(spidra_scrape_requests_total[1m])", "legendFormat": "{{strategy}} - {{status}}"}],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+      },
+      {
+        "title": "Scrape Duration (p95)",
+        "type": "graph",
+        "targets": [{"expr": "histogram_quantile(0.95, rate(spidra_scrape_duration_seconds_bucket[5m]))", "legendFormat": "{{strategy}}"}],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+      },
+      {
+        "title": "Crawl Queue Depth",
+        "type": "gauge",
+        "targets": [{"expr": "spidra_crawl_queue_depth"}],
+        "gridPos": {"h": 8, "w": 6, "x": 0, "y": 8}
+      },
+      {
+        "title": "Bot Detection Rate",
+        "type": "graph",
+        "targets": [{"expr": "rate(spidra_bot_detection_total[5m])", "legendFormat": "{{type}}"}],
+        "gridPos": {"h": 8, "w": 6, "x": 6, "y": 8}
+      },
+      {
+        "title": "Proxy Success Rate",
+        "type": "graph",
+        "targets": [{"expr": "spidra_proxy_success_rate", "legendFormat": "{{proxy}}"}],
+        "gridPos": {"h": 8, "w": 6, "x": 12, "y": 8}
+      },
+      {
+        "title": "Credits Used / hour",
+        "type": "graph",
+        "targets": [{"expr": "rate(spidra_credits_used_total[1h]) * 3600", "legendFormat": "{{endpoint}}"}],
+        "gridPos": {"h": 8, "w": 6, "x": 18, "y": 8}
+      },
+      {
+        "title": "LLM Extraction Duration (p95)",
+        "type": "graph",
+        "targets": [{"expr": "histogram_quantile(0.95, rate(spidra_extraction_duration_seconds_bucket[5m]))"}],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16}
+      },
+      {
+        "title": "Error Rate",
+        "type": "stat",
+        "targets": [{"expr": "sum(rate(spidra_scrape_requests_total{status='error'}[5m])) / sum(rate(spidra_scrape_requests_total[5m])) * 100"}],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16}
+      }
+    ]
+  }
+}
